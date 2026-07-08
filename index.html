@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Студия Тон — интерьеры, в которых тихо</title>
+<meta name="description" content="Интерьерная студия: жилые и коммерческие пространства, построенные на свете, материале и тишине.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #eeeae1;
+    --bg-alt: #e6e1d5;
+    --panel: #f6f4ee;
+    --ink: #201e1a;
+    --ink-soft: #55534c;
+    --ink-faint: #8b8879;
+    --line: #d8d3c5;
+    --moss: #3c4a38;
+    --moss-deep: #2a3527;
+    --clay: #a15c3c;
+    --serif: 'Spectral', Georgia, serif;
+    --sans: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+    --edge: clamp(1.5rem, 5vw, 4.5rem);
+    --max-w: 1200px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+  body{
+    margin:0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-weight: 400; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  ::selection{ background: var(--moss); color: #fff; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline: 2px solid var(--moss); outline-offset: 3px;
+  }
+  .wrap{ max-width: var(--max-w); margin:0 auto; padding-left: var(--edge); padding-right: var(--edge); }
+
+  .eyebrow{
+    font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: 0.72rem; color: var(--moss); font-weight: 600;
+  }
+  h1,h2,h3{ font-family: var(--serif); font-weight: 500; margin:0; color: var(--ink); }
+  p{ margin:0; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:0.6em;
+    font-family: var(--sans); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.03em;
+    text-decoration:none; padding: 0.9em 1.8em; border-radius: 2px;
+    transition: all 200ms ease; cursor:pointer; white-space: nowrap; border: 1px solid transparent;
+  }
+  .btn-primary{ background: var(--moss); color: #f6f4ee; }
+  .btn-primary:hover{ background: var(--moss-deep); }
+  .btn-line{ border-color: var(--ink); color: var(--ink); background: transparent; }
+  .btn-line:hover{ background: var(--ink); color: var(--bg); }
+
+  header{ position: sticky; top:0; z-index: 40; background: rgba(238,234,225,0.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding: 1.2rem var(--edge); max-width: var(--max-w); margin:0 auto; }
+  .brand{ font-family: var(--serif); font-size: 1.2rem; text-decoration:none; color: var(--ink); letter-spacing: 0.02em; }
+  .nav-links{ display:flex; gap: 2.2rem; list-style:none; margin:0; padding:0; font-size: 0.85rem; color: var(--ink-soft); }
+  .nav-links a{ text-decoration:none; transition: color 180ms ease; }
+  .nav-links a:hover{ color: var(--moss); }
+  @media (max-width: 780px){ .nav-links{ display:none; } }
+
+  .hero{
+    padding: clamp(3.5rem, 8vw, 6.5rem) var(--edge) clamp(3rem, 7vw, 5rem);
+    max-width: var(--max-w); margin:0 auto;
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2.5rem, 6vw, 5rem); align-items:center;
+  }
+  .hero-head h1{ font-size: clamp(2.3rem, 4.6vw, 3.6rem); line-height: 1.15; margin-top: 1rem; }
+  .hero-sub{ margin-top: 1.5rem; max-width: 46ch; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.75; }
+  .hero-ctas{ display:flex; gap: 1rem; margin-top: 2.2rem; flex-wrap: wrap; }
+
+  .plan{ background: var(--panel); border: 1px solid var(--line); padding: 1rem; }
+  .plan svg{ width: 100%; height: auto; display:block; }
+  @media (max-width: 900px){ .hero{ grid-template-columns: 1fr; } }
+
+  .strip{ border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 2.2rem var(--edge); }
+  .strip-inner{ max-width: var(--max-w); margin:0 auto; display:grid; grid-template-columns: repeat(4,1fr); gap: 2rem; }
+  .strip-item{ text-align:center; }
+  .strip-num{ font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem,3vw,2.2rem); }
+  .strip-label{ font-size: 0.78rem; color: var(--ink-faint); margin-top: 0.4rem; }
+  @media (max-width: 700px){ .strip-inner{ grid-template-columns: repeat(2,1fr); } }
+
+  section{ padding: clamp(4rem, 9vw, 7rem) var(--edge); }
+  .section-inner{ max-width: var(--max-w); margin:0 auto; }
+  .section-head{ max-width: 620px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+  .section-head h2{ font-size: clamp(1.8rem, 3.4vw, 2.5rem); margin-top: 0.8rem; line-height: 1.2; }
+  .section-head p{ margin-top: 1rem; color: var(--ink-soft); line-height: 1.75; }
+
+  .pillars{ display:grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem; }
+  .pillar{ border-top: 1px solid var(--ink); padding-top: 1.4rem; }
+  .pillar h3{ font-size: 1.3rem; }
+  .pillar p{ margin-top: 0.8rem; color: var(--ink-soft); line-height: 1.7; font-size: 0.95rem; }
+  @media (max-width: 780px){ .pillars{ grid-template-columns: 1fr; gap: 2rem; } }
+
+  .works{ background: var(--bg-alt); }
+  .work-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .work-card{ background: var(--panel); border: 1px solid var(--line); overflow:hidden; transition: border-color 200ms ease; }
+  .work-card:hover{ border-color: var(--moss); }
+  .work-art{ aspect-ratio: 4/3; display:block; }
+  .work-meta{ padding: 1.3rem 1.4rem 1.6rem; }
+  .work-meta h3{ font-size: 1.15rem; }
+  .work-tag{ font-size: 0.76rem; color: var(--ink-faint); margin-top: 0.5rem; letter-spacing: 0.02em; }
+  @media (max-width: 900px){ .work-grid{ grid-template-columns: 1fr; } }
+
+  .materials{ display:flex; gap: 1px; background: var(--line); border: 1px solid var(--line); flex-wrap: wrap; }
+  .material{ flex: 1 1 200px; background: var(--panel); padding: 2rem 1.6rem; }
+  .material-swatch{ width: 34px; height: 34px; border-radius: 50%; margin-bottom: 1.2rem; }
+  .material h3{ font-size: 1.05rem; font-weight: 500; }
+  .material p{ margin-top: 0.5rem; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.6; }
+
+  .testi{ max-width: 760px; }
+  .testi blockquote{ margin:0; font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.5; color: var(--ink); }
+  .testi cite{ display:block; margin-top: 1.6rem; font-style: normal; font-size: 0.88rem; color: var(--ink-soft); }
+
+  .final{ text-align:center; background: var(--moss); color: #f3f1e9; }
+  .final .eyebrow{ color: #c9d3c2; }
+  .final h2{ color: #fff; font-size: clamp(2rem, 5vw, 3rem); max-width: 20ch; margin: 0.9rem auto 0; }
+  .final p{ color: #d8dcd0; margin-top: 1.1rem; }
+  .final .btn-primary{ background: #f3f1e9; color: var(--moss-deep); margin-top: 2.2rem; }
+  .final .btn-primary:hover{ background: #fff; }
+
+  footer{ border-top: 1px solid var(--line); padding: 2.4rem var(--edge); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size: 0.8rem; color: var(--ink-faint); max-width: var(--max-w); margin:0 auto; }
+  footer a{ text-decoration:none; color: var(--ink-faint); }
+  footer a:hover{ color: var(--moss); }
+  .foot-links{ display:flex; gap: 1.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="brand">Студия Тон</a>
+    <ul class="nav-links">
+      <li><a href="#works">Работы</a></li>
+      <li><a href="#approach">Подход</a></li>
+      <li><a href="#materials">Материалы</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Обсудить проект</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-head">
+      <span class="eyebrow">Интерьерная студия · с 2014 года</span>
+      <h1>Интерьеры,<br>в которых тихо.</h1>
+      <p class="hero-sub">Мы проектируем жилые и коммерческие пространства для тех, кому важна не плотность деталей, а точность каждой из них. Меньше решений — но каждое обосновано светом, материалом и тем, как в пространстве двигается человек.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Обсудить проект</a>
+        <a href="#works" class="btn btn-line">Смотреть работы</a>
+      </div>
+    </div>
+    <div class="plan" aria-hidden="true">
+      <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="380" height="380" stroke="#201e1a" stroke-width="1"/>
+        <line x1="20" y1="180" x2="260" y2="180" stroke="#201e1a" stroke-width="1"/>
+        <line x1="260" y1="20" x2="260" y2="400" stroke="#201e1a" stroke-width="1"/>
+        <line x1="260" y1="290" x2="400" y2="290" stroke="#201e1a" stroke-width="1"/>
+        <line x1="120" y1="180" x2="120" y2="20" stroke="#201e1a" stroke-width="1" stroke-dasharray="2 5"/>
+        <rect x="70" y="70" width="60" height="10" fill="#3c4a38"/>
+        <circle cx="330" cy="350" r="18" stroke="#a15c3c" stroke-width="1"/>
+        <path d="M330 332 A18 18 0 0 1 348 350" stroke="#a15c3c" stroke-width="1" fill="none"/>
+        <text x="40" y="110" font-family="Manrope, sans-serif" font-size="10" letter-spacing="1" fill="#8b8879">ГОСТИНАЯ</text>
+        <text x="150" y="60" font-family="Manrope, sans-serif" font-size="10" letter-spacing="1" fill="#8b8879">КУХНЯ</text>
+        <text x="40" y="240" font-family="Manrope, sans-serif" font-size="10" letter-spacing="1" fill="#8b8879">СПАЛЬНЯ</text>
+        <text x="290" y="60" font-family="Manrope, sans-serif" font-size="10" letter-spacing="1" fill="#8b8879">КАБИНЕТ</text>
+        <text x="290" y="330" font-family="Manrope, sans-serif" font-size="10" letter-spacing="1" fill="#8b8879">САНУЗЕЛ</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-inner">
+      <div class="strip-item"><div class="strip-num">48</div><div class="strip-label">завершённых проектов</div></div>
+      <div class="strip-item"><div class="strip-num">12 лет</div><div class="strip-label">практики</div></div>
+      <div class="strip-item"><div class="strip-num">6</div><div class="strip-label">городов</div></div>
+      <div class="strip-item"><div class="strip-num">3</div><div class="strip-label">отраслевые премии</div></div>
+    </div>
+  </div>
+
+  <section id="approach">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">Подход</span>
+        <h2>Три вещи, вокруг которых строится любое пространство</h2>
+        <p>Это не последовательность этапов — все три работают одновременно, и ослабленной может быть только не важная в конкретном проекте.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>Свет</h3>
+          <p>Мы проектируем сначала свет, а потом стены вокруг него: где утреннее солнце, где нужна тень, где искусственный свет должен быть тёплым, а где — рабочим.</p>
+        </div>
+        <div class="pillar">
+          <h3>Материал</h3>
+          <p>Дерево, известь, лён, металл — в ограниченном наборе, но настоящие. Один честный материал держит пространство лучше, чем пять имитаций.</p>
+        </div>
+        <div class="pillar">
+          <h3>Тишина</h3>
+          <p>Пространство должно давать глазу остановиться. Мы сознательно убираем то, что можно убрать, прежде чем добавлять то, что действительно нужно.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="works">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">Работы</span>
+        <h2>Пространства, которые мы спроектировали</h2>
+      </div>
+      <div class="work-grid">
+        <article class="work-card">
+          <svg class="work-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#e6e1d5"/>
+            <rect x="0" y="180" width="400" height="120" fill="#d8d3c5"/>
+            <rect x="40" y="120" width="120" height="60" fill="#3c4a38" opacity="0.8"/>
+            <rect x="200" y="90" width="8" height="150" fill="#201e1a" opacity="0.6"/>
+            <circle cx="310" cy="150" r="26" fill="#a15c3c" opacity="0.5"/>
+          </svg>
+          <div class="work-meta">
+            <h3>Квартира на Ясной</h3>
+            <div class="work-tag">Жилой интерьер · 118 м² · Москва</div>
+          </div>
+        </article>
+        <article class="work-card">
+          <svg class="work-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#efe9dc"/>
+            <rect x="0" y="0" width="400" height="140" fill="#dcd6c7"/>
+            <rect x="60" y="160" width="90" height="90" fill="#201e1a" opacity="0.75"/>
+            <rect x="180" y="180" width="160" height="14" fill="#3c4a38"/>
+            <rect x="180" y="204" width="120" height="14" fill="#3c4a38" opacity="0.6"/>
+          </svg>
+          <div class="work-meta">
+            <h3>Кофейня «Полутон»</h3>
+            <div class="work-tag">Коммерческий интерьер · 64 м² · Казань</div>
+          </div>
+        </article>
+        <article class="work-card">
+          <svg class="work-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#e2ddd0"/>
+            <line x1="0" y1="90" x2="400" y2="90" stroke="#201e1a" stroke-width="1"/>
+            <line x1="0" y1="210" x2="400" y2="210" stroke="#201e1a" stroke-width="1"/>
+            <rect x="150" y="110" width="100" height="80" fill="#a15c3c" opacity="0.55"/>
+            <circle cx="80" cy="150" r="16" fill="#3c4a38"/>
+            <circle cx="320" cy="150" r="16" fill="#3c4a38"/>
+          </svg>
+          <div class="work-meta">
+            <h3>Дом у леса</h3>
+            <div class="work-tag">Загородный дом · 210 м² · Ленинградская обл.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="materials">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">Материалы</span>
+        <h2>Ограниченная палитра, с которой мы работаем чаще всего</h2>
+      </div>
+      <div class="materials">
+        <div class="material">
+          <div class="material-swatch" style="background:#8a6a45;"></div>
+          <h3>Дуб</h3>
+          <p>Полы, мебель, оконные рамы. Со временем темнеет — мы закладываем это в проект заранее.</p>
+        </div>
+        <div class="material">
+          <div class="material-swatch" style="background:#ded6c2;"></div>
+          <h3>Известковая штукатурка</h3>
+          <p>Стены дышат, а не просто белые — на свету заметна лёгкая фактура вручную нанесённого слоя.</p>
+        </div>
+        <div class="material">
+          <div class="material-swatch" style="background:#c9beac;"></div>
+          <h3>Лён</h3>
+          <p>Текстиль, который стареет красиво: шторы и обивка выбираются с расчётом на 7–10 лет службы.</p>
+        </div>
+        <div class="material">
+          <div class="material-swatch" style="background:#5f6a5a;"></div>
+          <h3>Чёрный металл</h3>
+          <p>Перила, ручки, каркасы — тонкие акценты, которые держат пространство визуально собранным.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner testi">
+      <span class="eyebrow">Отзыв</span>
+      <blockquote>«Мы приходили с запросом "сделайте красиво" и боялись, что получим витрину из журнала. В итоге дом стал тише, чем мы ожидали — и это оказалось именно тем, что было нужно».</blockquote>
+      <cite>— Анна и Дмитрий, «Дом у леса», Ленинградская область</cite>
+    </div>
+  </section>
+
+  <section id="contact" class="final">
+    <span class="eyebrow">Начать проект</span>
+    <h2>Расскажите о пространстве — мы предложим, как сделать его тише</h2>
+    <p>Первая встреча бесплатна. Обсуждаем задачу, бюджет и сроки, дальше — решаем, работаем ли мы вместе.</p>
+    <a href="mailto:studio@ton.example" class="btn btn-primary">Обсудить проект</a>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Студия Тон. Интерьерное проектирование.</span>
+  <div class="foot-links">
+    <a href="#top">Instagram</a>
+    <a href="#top">Pinterest</a>
+    <a href="mailto:studio@ton.example">Написать</a>
+  </div>
+</footer>
+
+</body>
+</html>
